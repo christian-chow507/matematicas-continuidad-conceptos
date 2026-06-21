@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Continuidad Puntual — Matemáticas 12°</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.min.js"></script>
+<style>
+  :root {
+    --azul-fuerte: #185FA5;
+    --azul-medio: #2774C2;
+    --azul-claro: #E8F1FB;
+    --azul-borde: #A8CAEE;
+    --verde-fondo: #EAF3DE;
+    --verde-borde: #97C459;
+    --ambar: #BA7517;
+    --ambar-fondo: #FEF6E4;
+    --navy: #042C53;
+    --rojo-suave: #FDECEA;
+    --rojo-borde: #E57373;
+    --lavanda: #EDE7F6;
+    --lavanda-borde: #9575CD;
+    --naranja-fondo: #FFF3E8;
+    --naranja-borde: #FFA040;
+    --texto: #1a1a2e;
+    --gris: #F5F7FA;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; background: #f0f4f8; color: var(--texto); line-height: 1.65; }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 999;
+    background: var(--navy); padding: 10px 20px;
+    display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  }
+  nav span { color: #aac4e0; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-right: 4px; }
+  nav a {
+    color: #fff; text-decoration: none; font-size: 0.78rem;
+    background: rgba(255,255,255,0.1); padding: 4px 10px; border-radius: 20px;
+    transition: background 0.2s;
+  }
+  nav a:hover { background: var(--azul-medio); }
+
+  /* PORTADA */
+  .portada {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--azul-fuerte) 100%);
+    color: white; text-align: center; padding: 56px 20px 48px;
+  }
+  .portada .badge { background: var(--ambar); color: #fff; font-size: 0.75rem; font-weight: 700; padding: 4px 14px; border-radius: 20px; display: inline-block; margin-bottom: 14px; letter-spacing: 1px; text-transform: uppercase; }
+  .portada h1 { font-size: 2.5rem; font-weight: 900; line-height: 1.15; margin-bottom: 8px; }
+  .portada h2 { font-size: 1.1rem; font-weight: 300; color: #a8caee; margin-bottom: 22px; }
+  .portada .meta { font-size: 0.82rem; color: #7fafd6; }
+
+  /* CONTENEDOR */
+  .container { max-width: 960px; margin: 0 auto; padding: 28px 16px; }
+
+  /* SECCIÓN LEE ESTO */
+  .lee-esto {
+    background: #fff; border-left: 5px solid var(--ambar);
+    border-radius: 10px; padding: 18px 22px; margin-bottom: 28px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.07);
+  }
+  .lee-esto h3 { color: var(--ambar); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+  .lee-esto p { font-size: 0.95rem; }
+  .lee-esto strong { color: var(--azul-fuerte); }
+
+  /* SEC-HEADER */
+  .sec-header {
+    background: var(--azul-fuerte); color: white;
+    padding: 12px 20px; border-radius: 10px 10px 0 0;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .sec-header .num {
+    background: white; color: var(--azul-fuerte);
+    font-weight: 900; font-size: 1rem;
+    width: 32px; height: 32px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .sec-header h2 { font-size: 1.05rem; font-weight: 700; }
+
+  .section-wrapper { margin-bottom: 32px; border-radius: 10px; overflow: hidden; box-shadow: 0 3px 14px rgba(0,0,0,0.09); }
+  .card { background: white; padding: 22px 24px; }
+
+  /* TABLA DE DECISIÓN */
+  .tabla-decision { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+  .tabla-decision thead tr { background: var(--azul-fuerte); color: white; }
+  .tabla-decision th { padding: 10px 14px; text-align: left; font-weight: 700; }
+  .tabla-decision tbody tr:nth-child(even) { background: var(--azul-claro); }
+  .tabla-decision tbody tr:nth-child(odd) { background: white; }
+  .tabla-decision td { padding: 10px 14px; border-bottom: 1px solid #dce8f5; vertical-align: middle; }
+  .tabla-decision .tag { display: inline-block; padding: 2px 10px; border-radius: 12px; font-size: 0.75rem; font-weight: 700; }
+  .tag-verde { background: var(--verde-fondo); color: #3a7d1e; border: 1px solid var(--verde-borde); }
+  .tag-azul { background: var(--azul-claro); color: var(--azul-fuerte); border: 1px solid var(--azul-borde); }
+  .tag-rojo { background: var(--rojo-suave); color: #c0392b; border: 1px solid var(--rojo-borde); }
+  .tag-ambar { background: var(--ambar-fondo); color: var(--ambar); border: 1px solid #e0aa44; }
+
+  /* BLOQUES CONCEPTO */
+  .concepto-box {
+    background: var(--azul-claro); border: 1.5px solid var(--azul-borde);
+    border-radius: 8px; padding: 16px 20px; margin-bottom: 16px;
+  }
+  .concepto-box h4 { color: var(--azul-fuerte); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; }
+  .concepto-box p { font-size: 0.95rem; }
+
+  .formula-block {
+    background: var(--verde-fondo); border-left: 4px solid var(--verde-borde);
+    border-radius: 8px; padding: 16px 20px; margin: 14px 0;
+    font-size: 1rem;
+  }
+  .formula-block .formula-label { font-size: 0.75rem; text-transform: uppercase; color: #4a7a1e; font-weight: 700; margin-bottom: 8px; letter-spacing: 1px; }
+
+  .analogy-box {
+    background: var(--ambar-fondo); border-left: 4px solid var(--ambar);
+    border-radius: 8px; padding: 14px 18px; margin: 14px 0; font-size: 0.92rem;
+  }
+  .analogy-box .analogy-label { font-size: 0.72rem; text-transform: uppercase; color: var(--ambar); font-weight: 700; margin-bottom: 6px; letter-spacing: 1px; }
+
+  /* EJEMPLO RESUELTO */
+  .example-block {
+    border-left: 4px solid var(--azul-fuerte); background: white;
+    border-radius: 0 8px 8px 0; padding: 16px 20px; margin: 16px 0;
+    border: 1px solid var(--azul-borde); border-left-width: 4px;
+  }
+  .example-block h5 { color: var(--azul-fuerte); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px; }
+  .step {
+    display: flex; gap: 12px; align-items: flex-start; margin-bottom: 12px;
+  }
+  .step-num {
+    background: var(--azul-fuerte); color: white; font-weight: 900;
+    font-size: 0.75rem; min-width: 26px; height: 26px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px;
+  }
+  .step-content { font-size: 0.92rem; }
+  .step-content strong { color: var(--azul-fuerte); }
+
+  .result-box {
+    background: var(--navy); color: white; border-radius: 8px;
+    padding: 12px 18px; text-align: center; font-size: 1rem; font-weight: 700; margin-top: 10px;
+  }
+  .result-box.continua { background: #1a7a3f; }
+  .result-box.discontinua { background: #b52b27; }
+
+  /* TABLA DE VARIABLES */
+  .var-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; margin: 10px 0; }
+  .var-table th { background: var(--azul-fuerte); color: white; padding: 7px 12px; text-align: left; }
+  .var-table td { padding: 7px 12px; border-bottom: 1px solid #dce8f5; }
+  .var-table tr:nth-child(even) td { background: var(--gris); }
+
+  /* CONDICIONES */
+  .condiciones {
+    display: flex; gap: 10px; flex-wrap: wrap; margin: 14px 0;
+  }
+  .condicion-card {
+    flex: 1; min-width: 160px; border-radius: 8px;
+    padding: 14px 16px; text-align: center;
+  }
+  .condicion-card .icon { font-size: 1.6rem; margin-bottom: 6px; }
+  .condicion-card .num { font-weight: 900; font-size: 1.1rem; margin-bottom: 4px; }
+  .condicion-card .desc { font-size: 0.82rem; }
+  .cond-1 { background: var(--verde-fondo); border: 1.5px solid var(--verde-borde); color: #2d6a0a; }
+  .cond-2 { background: var(--azul-claro); border: 1.5px solid var(--azul-borde); color: var(--azul-fuerte); }
+  .cond-3 { background: var(--lavanda); border: 1.5px solid var(--lavanda-borde); color: #4a235a; }
+
+  /* SECCIÓN TIPOS DISCONTINUIDAD */
+  .tipos-grid { display: flex; gap: 14px; flex-wrap: wrap; margin: 14px 0; }
+  .tipo-card {
+    flex: 1; min-width: 200px; border-radius: 8px; padding: 14px 16px;
+  }
+  .tipo-card h5 { font-size: 0.82rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px; }
+  .tipo-card p { font-size: 0.85rem; }
+  .tipo-evitable { background: var(--ambar-fondo); border: 1.5px solid #e0aa44; color: #5a3800; }
+  .tipo-salto { background: var(--rojo-suave); border: 1.5px solid var(--rojo-borde); color: #7b0000; }
+  .tipo-infinita { background: #f3e5f5; border: 1.5px solid #9575CD; color: #4a235a; }
+
+  /* EXTRA */
+  .extra-header {
+    background: var(--naranja-borde); color: white;
+    padding: 12px 20px; border-radius: 10px 10px 0 0;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .extra-card { background: var(--naranja-fondo); padding: 20px 24px; border: 1.5px solid var(--naranja-borde); border-top: none; border-radius: 0 0 10px 10px; }
+
+  /* ERRORES */
+  .error-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+  .error-table th { background: #c0392b; color: white; padding: 9px 14px; text-align: left; }
+  .error-table td { padding: 10px 14px; border-bottom: 1px solid #f5b7b1; vertical-align: top; }
+  .error-table tr:nth-child(even) td { background: var(--rojo-suave); }
+  .error-table tr:nth-child(odd) td { background: white; }
+
+  /* CHEATSHEET */
+  .cheatsheet { background: var(--navy); color: #d0e8ff; border-radius: 10px; padding: 24px; }
+  .cheatsheet h2 { color: #fff; font-size: 1rem; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 18px; border-bottom: 1px solid #2e5080; padding-bottom: 10px; }
+  .cs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+  .cs-card { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.15); border-radius: 8px; padding: 14px; }
+  .cs-card h4 { color: #7ecfff; font-size: 0.78rem; text-transform: uppercase; margin-bottom: 8px; letter-spacing: 1px; }
+  .cs-card p { font-size: 0.87rem; line-height: 1.6; }
+  .cs-formula { background: rgba(255,255,255,0.12); border-radius: 6px; padding: 10px; margin-top: 8px; text-align: center; font-size: 0.95rem; }
+
+  .divider { height: 1px; background: #dce8f5; margin: 18px 0; }
+  .esencial-badge { display: inline-block; background: #1a7a3f; color: white; font-size: 0.7rem; font-weight: 700; padding: 2px 10px; border-radius: 10px; margin-left: 8px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .adicional-badge { display: inline-block; background: #888; color: white; font-size: 0.7rem; font-weight: 700; padding: 2px 10px; border-radius: 10px; margin-left: 8px; text-transform: uppercase; letter-spacing: 0.5px; }
+
+  .alerta { background: #fff3cd; border-left: 4px solid #f0ad4e; border-radius: 6px; padding: 10px 14px; font-size: 0.88rem; margin: 10px 0; }
+  .alerta strong { color: #7a5000; }
+
+  @media (max-width: 600px) {
+    .portada h1 { font-size: 1.7rem; }
+    .condiciones { flex-direction: column; }
+    .tipos-grid { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<!-- PORTADA -->
+<div class="portada">
+  <div class="badge">Matemáticas · 12° Grado</div>
+  <h1>Continuidad Puntual</h1>
+  <h2>Instituto Bern Bautista Bilingüe</h2>
+  <div class="meta">Documento de Estudio · Taller con ejercicio en 2 días</div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <span>Ir a →</span>
+  <a href="#lee">📢 Lee primero</a>
+  <a href="#decision">🗺 Tabla de Decisión</a>
+  <a href="#condiciones">📐 3 Condiciones</a>
+  <a href="#tipos">⚡ Tipos de Discontinuidad</a>
+  <a href="#funciones-por-partes">🔀 Func. por Partes</a>
+  <a href="#encontrar-k">🔑 Encontrar k / a, b</a>
+  <a href="#extra">★ Ejercicios Extra</a>
+  <a href="#errores">🚨 Errores Comunes</a>
+  <a href="#cheatsheet">📋 Cheatsheet</a>
+</nav>
+
+<div class="container">
+
+<!-- LEE ESTO PRIMERO -->
+<div class="lee-esto" id="lee">
+  <h3>📢 Lee esto primero — Qué necesitas saber</h3>
+  <p>
+    La continuidad puntual pregunta: <strong>¿la función está "pegada" en el punto xₒ o tiene un hueco / salto / agujero?</strong><br>
+    El examen casi siempre pide: <strong>(1)</strong> verificar si es continua en un punto dado, <strong>(2)</strong> identificar el tipo de discontinuidad y <strong>(3)</strong> encontrar el valor de k, a o b para que una función a trozos sea continua.
+    Domina esas 3 tareas y tienes el tema controlado.
+  </p>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!--  TABLA MAESTRA DE DECISIÓN -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<div class="section-wrapper" id="decision">
+  <div class="sec-header"><div class="num">🗺</div><h2>Tabla Maestra de Decisión</h2></div>
+  <div class="card">
+    <p style="font-size:0.88rem; margin-bottom:14px; color:#555;">Antes de resolver cualquier problema, identifica qué te piden y usa esta tabla:</p>
+    <table class="tabla-decision">
+      <thead><tr><th>El problema me dice / da…</th><th>Me piden…</th><th>Estrategia a seguir</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>Una función simple, un punto xₒ</td>
+          <td>¿Es continua en xₒ?</td>
+          <td><span class="tag tag-verde">Verificar 3 condiciones</span> (ver Sección 1)</td>
+        </tr>
+        <tr>
+          <td>Una función a trozos, un punto frontera</td>
+          <td>¿Es continua en xₒ?</td>
+          <td><span class="tag tag-verde">Verificar 3 condiciones</span> calculando límites laterales</td>
+        </tr>
+        <tr>
+          <td>Función racional \(\frac{p(x)}{q(x)}\), el punto donde \(q(x)=0\)</td>
+          <td>¿Continua? ¿Tipo de disc.?</td>
+          <td><span class="tag tag-ambar">Factorizar</span> → si cancela: disc. evitable; si no: esencial</td>
+        </tr>
+        <tr>
+          <td>Función a trozos con constante k, a, b desconocida</td>
+          <td>Valor de k (o a, b) para que sea continua</td>
+          <td><span class="tag tag-azul">Igualar límites laterales</span> en el punto frontera y resolver</td>
+        </tr>
+        <tr>
+          <td>Función a trozos con 2 constantes (a y b)</td>
+          <td>Valores de a y b</td>
+          <td><span class="tag tag-azul">Plantear sistema de 2 ecuaciones</span> (una por cada punto frontera)</td>
+        </tr>
+        <tr>
+          <td>Gráfica dada</td>
+          <td>Analizar continuidad</td>
+          <td><span class="tag tag-rojo">Revisar:</span> ¿existe f(xₒ)?, ¿existe el límite?, ¿coinciden? → identificar tipo</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!--  SECCIÓN 1: LAS 3 CONDICIONES -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<div class="section-wrapper" id="condiciones">
+  <div class="sec-header"><div class="num">1</div><h2>Las 3 Condiciones de Continuidad Puntual <span class="esencial-badge">★ Esencial</span></h2></div>
+  <div class="card">
+
+    <!-- ALERTA NOMENCLATURA PROFESORA -->
+    <div style="background:#fff3cd; border-left:5px solid #f0ad4e; border-radius:8px; padding:14px 18px; margin-bottom:16px;">
+      <p style="font-size:0.82rem; font-weight:700; color:#7a5000; text-transform:uppercase; letter-spacing:1px; margin-bottom:6px;">⚠️ Nomenclatura Obligatoria — La Profesora lo Exige</p>
+      <p style="font-size:0.9rem; color:#5a3800;">Al iniciar el análisis de cada punto crítico, escribe <strong>exactamente</strong> este encabezado formal:</p>
+      <div style="background:white; border:1.5px solid #f0ad4e; border-radius:6px; padding:10px 14px; margin-top:8px; font-family:monospace; font-size:0.93rem; color:#1a1a2e;">
+        "Estudio de la continuidad de la función <em>f</em> en <em>x</em> = [valor]"
+      </div>
+      <p style="font-size:0.88rem; color:#7a5000; margin-top:8px;">Luego numerás cada paso con su encabezado: <strong>1.</strong> (función definida), <strong>2.</strong> (límites laterales), <strong>3.</strong> (verificar igualdad). Sin este encabezado = puntos descontados.</p>
+    </div>
+
+    <div class="concepto-box">
+      <h4>📘 Definición — Continuidad Puntual</h4>
+      <p>Una función \(f(x)\) es <strong>continua en el punto \(x_0 \in \mathbb{R}\)</strong> si y solo si cumple las <strong>tres condiciones siguientes simultáneamente</strong>. Si falla una sola, es discontinua.</p>
+    </div>
+
+    <!-- DEFINICIÓN: FUNCIÓN DEFINIDA -->
+    <div class="concepto-box" style="background:var(--verde-fondo); border:1.5px solid var(--verde-borde);">
+      <h4 style="color:#2d6a0a;">📘 ¿Qué significa que una función esté "definida" en un punto?</h4>
+      <p>Una función \(f(x)\) está <strong>definida en \(x = a\)</strong> si dicho punto pertenece a su dominio y produce un valor real. Es decir, existe \(f(a)\) ya sea en la gráfica o en la ecuación. Esto falla cuando:</p>
+      <ul style="margin:8px 0 0 18px; font-size:0.9rem; line-height:1.8;">
+        <li>La evaluación produce \(\dfrac{0}{0}\), \(\dfrac{k}{0}\), \(\sqrt{\text{negativo}}\), u otra forma sin valor real.</li>
+        <li>El punto \(x=a\) no pertenece al dominio de \(f\) (por ejemplo, en funciones racionales donde el denominador se anula).</li>
+      </ul>
+    </div>
+
+    <div class="condiciones">
+      <div class="condicion-card cond-1">
+        <div class="icon">✅</div>
+        <div class="num">Condición 1</div>
+        <div class="desc"><strong>Que la función esté definida</strong><br>Debe existir \(f(x_0)\): el punto \(x_0\) pertenece al dominio y produce un valor real.</div>
+      </div>
+      <div class="condicion-card cond-2">
+        <div class="icon">⟶</div>
+        <div class="num">Condición 2</div>
+        <div class="desc"><strong>Que exista el límite cuando \(x\) tiende a \(x_0\)</strong><br>Los límites laterales deben ser iguales: \(\lim_{x \to x_0^-} f(x) = \lim_{x \to x_0^+} f(x)\)</div>
+      </div>
+      <div class="condicion-card cond-3">
+        <div class="icon">🎯</div>
+        <div class="num">Condición 3</div>
+        <div class="desc"><strong>Que el valor del límite sea igual al valor de la función</strong><br>\(\lim_{x \to x_0} f(x) = f(x_0)\) — deben coincidir exactamente.</div>
+      </div>
+    </div>
+
+    <div class="formula-block">
+      <div class="formula-label">Resumen compacto — las 3 condiciones</div>
+      \[
+        f \text{ es continua en } x_0 \iff
+        \begin{cases}
+          \text{(i) } f(x_0) \text{ existe} \\
+          \text{(ii) } \lim_{x \to x_0^-} f(x) = \lim_{x \to x_0^+} f(x) \\
+          \text{(iii) } \lim_{x \to x_0} f(x) = f(x_0)
+        \end{cases}
+      \]
+    </div>
+
+    <div class="analogy-box">
+      <div class="analogy-label">🏘️ Analogía cotidiana</div>
+      Imagina que caminas por una acera. La función es continua en xₒ si:<br>
+      (1) la acera <em>existe</em> en ese punto (no hay un hueco de tierra),<br>
+      (2) el trozo de la izquierda y el trozo de la derecha llegan <em>al mismo nivel</em> (sin escalón),<br>
+      (3) el nivel de llegada <em>es exactamente</em> donde está la acera. <br>Si alguna de esas falla, tropiezas → discontinuidad.
+    </div>
+
+    <!-- EJEMPLO 1 -->
+    <div class="example-block">
+      <h5>✏️ Ejemplo 1 — Función simple: ¿es continua? <span class="esencial-badge">★ Tipo más frecuente</span></h5>
+      <p style="margin-bottom:4px; font-size:0.9rem;">Verifica si \(f(x) = x^2 - 1\) es continua en \(x_0 = 2\).</p>
+      <p style="font-size:0.88rem; font-weight:700; color:var(--azul-fuerte); font-style:italic; margin-bottom:12px; border-bottom:1px dashed var(--azul-borde); padding-bottom:8px;">Estudio de la continuidad de la función f en x = 2</p>
+
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-content"><strong>La función está definida:</strong><br>
+          \(f(2) = (2)^2 - 1 = 4 - 1 = 3\), por tanto \(f(x)\) está definida para \(x_0 = 2\) ✅
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-content"><strong>Se calcula el valor de cada límite lateral:</strong><br>
+          \(\displaystyle\lim_{x \to 2^-} f(x) = \lim_{x \to 2^-}(x^2-1) = (2)^2-1 = 3\)<br>
+          \(\displaystyle\lim_{x \to 2^+} f(x) = \lim_{x \to 2^+}(x^2-1) = (2)^2-1 = 3\)<br>
+          Entonces \(\displaystyle\lim_{x \to 2} f(x)\) sí existe y \(\displaystyle\lim_{x \to 2} f(x) = 3\) ✅
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-content"><strong>Se verifica que el límite iguale el valor de la función:</strong><br>
+          Como \(\displaystyle\lim_{x \to 2} f(x) = 3\) y \(f(2) = 3\), entonces \(\displaystyle\lim_{x \to 2} f(x) = f(2)\) ✅<br>
+          Por consiguiente, \(f(x)\) es continua en \(x_0 = 2\).
+        </div>
+      </div>
+      <div class="result-box continua">✅ f(x) ES CONTINUA en x₀ = 2</div>
+    </div>
+
+    <!-- EJEMPLO 2: función por partes -->
+    <div class="example-block">
+      <h5>✏️ Ejemplo 2 — Función a trozos <span class="esencial-badge">★ Tipo más frecuente</span></h5>
+      <p style="margin-bottom:4px; font-size:0.9rem;">
+        Determina si \(f(x) = \begin{cases} 2x-3 & \text{si } x < 1 \\ -x & \text{si } x \geq 1 \end{cases}\) es continua en \(x_0 = 1\).
+      </p>
+      <p style="font-size:0.88rem; font-weight:700; color:var(--azul-fuerte); font-style:italic; margin-bottom:12px; border-bottom:1px dashed var(--azul-borde); padding-bottom:8px;">Estudio de la continuidad de la función f en x = 1</p>
+
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-content"><strong>La función está definida:</strong><br>
+          Como \(x=1\) corresponde al trozo \(-x\) (condición \(x \geq 1\)): \(f(1) = -(1) = -1\), la función está definida en \(x_0 = 1\) ✅
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-content"><strong>Se determinan los límites laterales:</strong><br>
+          \(\displaystyle\lim_{x \to 1^-} f(x) = \lim_{x \to 1^-}(2x-3) = 2(1)-3 = -1\)<br>
+          \(\displaystyle\lim_{x \to 1^+} f(x) = \lim_{x \to 1^+}(-x) = -(1) = -1\)<br>
+          Por tanto, \(\displaystyle\lim_{x \to 1} f(x) = -1\) ✅
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-content"><strong>Se verifica que el límite iguale el valor de la función:</strong><br>
+          \(\displaystyle\lim_{x \to 1} f(x) = f(1) = -1\) ✅<br>
+          Finalmente, \(f(x)\) es continua en \(x_0 = 1\).
+        </div>
+      </div>
+      <div class="result-box continua">✅ f(x) ES CONTINUA en x₀ = 1</div>
+    </div>
+
+    <!-- EJEMPLO 3: NO continua -->
+    <div class="example-block">
+      <h5>✏️ Ejemplo 3 — Función que NO es continua <span class="esencial-badge">★ Tipo más frecuente</span></h5>
+      <p style="margin-bottom:4px; font-size:0.9rem;">
+        \(f(x) = \begin{cases} x^2 & \text{si } x \leq 1 \\ 2x-3 & \text{si } 1 < x \leq 3 \\ 3 & \text{si } x > 3 \end{cases}\) &nbsp; ¿Es continua en \(x=1\)?
+      </p>
+      <p style="font-size:0.88rem; font-weight:700; color:var(--azul-fuerte); font-style:italic; margin-bottom:12px; border-bottom:1px dashed var(--azul-borde); padding-bottom:8px;">Estudio de la continuidad de la función f en x = 1</p>
+
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-content"><strong>La función está definida:</strong><br>
+          \(f(1) = (1)^2 = 1\), la función está definida en \(x_0 = 1\) ✅
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-content"><strong>Se determinan los límites laterales:</strong><br>
+          \(\displaystyle\lim_{x \to 1^-} f(x) = \lim_{x \to 1^-} x^2 = 1\)<br>
+          \(\displaystyle\lim_{x \to 1^+} f(x) = \lim_{x \to 1^+}(2x-3) = 2(1)-3 = -1\)<br>
+          <span style="color:#c0392b; font-weight:700;">Debido a que \(\lim_{x \to 1^+} f(x) \neq \lim_{x \to 1^-} f(x)\), entonces \(\lim_{x \to 1} f(x)\) no existe ✗</span><br>
+          Por tanto, \(f(x)\) no es continua en \(x_0 = 1\).
+        </div>
+      </div>
+      <div class="result-box discontinua">✗ f(x) NO ES CONTINUA en x₀ = 1 (el límite no existe)</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!--  SECCIÓN 2: TIPOS DE DISCONTINUIDAD -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<div class="section-wrapper" id="tipos">
+  <div class="sec-header"><div class="num">2</div><h2>Tipos de Discontinuidad <span class="esencial-badge">★ Esencial</span></h2></div>
+  <div class="card">
+
+    <div class="concepto-box">
+      <h4>📘 ¿Para qué sirve identificar el tipo?</h4>
+      <p>El examen puede pedir: <em>"indique si la discontinuidad es removible o irremovible y por qué"</em>. Necesitas saber el nombre exacto, la causa y la representación gráfica de cada tipo.</p>
+    </div>
+
+    <!-- NOTA FUNCIONES RACIONALES -->
+    <div style="background:#fdecea; border-left:5px solid #c0392b; border-radius:8px; padding:13px 18px; margin-bottom:14px;">
+      <p style="font-size:0.8rem; font-weight:700; color:#7b0000; text-transform:uppercase; letter-spacing:1px; margin-bottom:5px;">⚠️ Punto Crítico — Funciones Racionales</p>
+      <p style="font-size:0.9rem; color:#5a0000;">Cualquier función racional \(f(x) = \dfrac{p(x)}{q(x)}\) es <strong>automáticamente discontinua</strong> en los valores de \(x\) que anulan su denominador, porque esos valores no pertenecen a su dominio y la función no está definida allí. Identifica primero esos puntos antes de clasificar el tipo de discontinuidad.</p>
+    </div>
+
+    <div class="tipos-grid">
+      <div class="tipo-card tipo-evitable">
+        <h5>🟡 Discontinuidad Removible (Evitable)</h5>
+        <p>El <strong>límite existe</strong> (es finito), pero \(f(x_0)\) no está definida en ese punto, <strong>o</strong> el valor de la función no coincide con el límite.<br><br>
+        <strong>Gráficamente:</strong> se observa como un "hueco" o agujero en la curva.<br><br>
+        <strong>Se puede eliminar:</strong> redefiniendo la función para asignarle el valor del límite en ese punto.</p>
+      </div>
+      <div class="tipo-card tipo-salto">
+        <h5>🔴 Discontinuidad Irremovible de Salto Finito</h5>
+        <p>Los límites laterales existen, pero <strong>son diferentes</strong> entre sí: \(L^- \neq L^+\).<br><br>
+        <strong>Gráficamente:</strong> crea un escalón o "salto" numérico visible en la gráfica.<br><br>
+        <strong>No se puede eliminar:</strong> ninguna redefinición soluciona que los límites laterales sean distintos.</p>
+      </div>
+      <div class="tipo-card tipo-infinita">
+        <h5>🟣 Discontinuidad Irremovible de Salto Infinito</h5>
+        <p>Uno o ambos límites laterales tienden a ±∞.<br><br>
+        <strong>Gráficamente:</strong> representa una <strong>asíntota vertical</strong> en \(x = x_0\).<br><br>
+        <strong>No se puede eliminar:</strong> ningún valor finito puede asignarse en ese punto.</p>
+      </div>
+    </div>
+
+    <div class="formula-block">
+      <div class="formula-label">Árbol de decisión — ¿Qué tipo es?</div>
+      <p style="font-size:0.9rem;">
+        <strong>¿Los límites laterales son iguales?</strong><br>
+        &nbsp;&nbsp;→ Sí, y el límite es finito pero \(\neq f(x_0)\) o \(f(x_0)\) no existe → <span style="color:#BA7517; font-weight:700;">Removible (Evitable)</span> ← se puede eliminar<br>
+        &nbsp;&nbsp;→ No, \(L^- \neq L^+\) (ambos finitos) → <span style="color:#c0392b; font-weight:700;">Irremovible de Salto Finito</span> ← no se puede eliminar<br>
+        &nbsp;&nbsp;→ Alguno tiende a ±∞ → <span style="color:#4a235a; font-weight:700;">Irremovible de Salto Infinito</span> ← no se puede eliminar
+      </p>
+    </div>
+
+    <!-- EJEMPLO DISC. EVITABLE -->
+    <div class="example-block">
+      <h5>✏️ Ejemplo — Discontinuidad Evitable (función racional)</h5>
+      <p style="margin-bottom:12px; font-size:0.9rem;">
+        \(f(x) = \dfrac{x^2 - x - 2}{3x - 6}\) &nbsp; ¿Dónde es discontinua? ¿Es evitable? Redefine si aplica.
+      </p>
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-content"><strong>Encontrar el punto problemático:</strong><br>
+          Denominador = 0 cuando \(3x-6=0 \Rightarrow x=2\).<br>
+          \(f(2) = \dfrac{4-2-2}{6-6} = \dfrac{0}{0}\) → indeterminado → discontinua en \(x=2\).
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-content"><strong>Calcular el límite:</strong><br>
+          \(\displaystyle\lim_{x \to 2} \frac{x^2-x-2}{3x-6} = \lim_{x \to 2} \frac{(x-2)(x+1)}{3(x-2)} = \lim_{x \to 2} \frac{x+1}{3} = \frac{3}{3} = 1\)<br>
+          El límite <strong>existe y es finito</strong> ✅
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-content"><strong>Conclusión y redefinición:</strong><br>
+          Discontinuidad <strong>evitable</strong>. Se redefine:<br>
+          \(f_{\text{red}}(x) = \begin{cases} \dfrac{x^2-x-2}{3x-6} & \text{si } x \neq 2 \\ 1 & \text{si } x = 2 \end{cases}\)
+        </div>
+      </div>
+      <div class="result-box" style="background:#BA7517;">🟡 DISCONTINUIDAD EVITABLE en x = 2. Se redefine f(2) = 1</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!--  SECCIÓN 3: FUNCIONES A TROZOS — ANÁLISIS COMPLETO -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<div class="section-wrapper" id="funciones-por-partes">
+  <div class="sec-header"><div class="num">3</div><h2>Funciones a Trozos — Cómo Analizar Cada Frontera <span class="esencial-badge">★ Esencial</span></h2></div>
+  <div class="card">
+
+    <div class="concepto-box">
+      <h4>📘 Regla de oro para funciones a trozos</h4>
+      <p>En el punto frontera <strong>xₒ</strong>, el límite por la izquierda usa la fórmula de la rama izquierda, y el límite por la derecha usa la fórmula de la rama derecha. Si las condiciones de la definición incluyen el punto (≤ o ≥), usa esa rama para calcular f(xₒ).</p>
+    </div>
+
+    <div class="analogy-box">
+      <div class="analogy-label">🏘️ Analogía</div>
+      Es como dos vecinos que construyen una acera desde extremos opuestos hacia el punto de encuentro xₒ. La continuidad ocurre solo si ambos llegan exactamente al mismo nivel. Para eso se calcula cada límite lateral por separado.
+    </div>
+
+    <div class="formula-block">
+      <div class="formula-label">Procedimiento para cada punto frontera xₒ</div>
+      <p style="font-size:0.92rem;">
+        <strong>①</strong> Identifica qué trozo corresponde a \(x \to x_0^-\) y qué trozo a \(x \to x_0^+\).<br><br>
+        <strong>②</strong> Evalúa: \(\displaystyle L^- = \lim_{x \to x_0^-} (\text{trozo izquierdo})\) &nbsp;&nbsp; y &nbsp;&nbsp; \(\displaystyle L^+ = \lim_{x \to x_0^+} (\text{trozo derecho})\)<br><br>
+        <strong>③</strong> Si \(L^- = L^+\) → el límite existe (= L).<br><br>
+        <strong>④</strong> Calcula \(f(x_0)\) usando el trozo que incluye el punto (≤ o ≥).<br><br>
+        <strong>⑤</strong> Verifica \(L = f(x_0)\). Si sí → continua. Si no → discontinua.
+      </p>
+    </div>
+
+    <!-- EJEMPLO TRIPLE TROZO -->
+    <div class="example-block">
+      <h5>✏️ Ejemplo — Función de 3 trozos, verificar en x = 1 y x = 3</h5>
+      <p style="margin-bottom:12px; font-size:0.9rem;">
+        \(f(x) = \begin{cases} x^2 & \text{si } x \leq 1 \\ 2x-3 & \text{si } 1 < x \leq 3 \\ 3 & \text{si } x > 3 \end{cases}\)
+      </p>
+
+      <p style="font-weight:700; color:var(--azul-fuerte); margin-bottom:10px;">📍 En x₀ = 1:</p>
+      <div class="step"><div class="step-num">1</div><div class="step-content">\(f(1) = (1)^2 = 1\) ✅ (usa trozo con ≤)</div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-content">
+        \(L^- = \lim_{x \to 1^-} x^2 = 1\) &nbsp;|&nbsp; \(L^+ = \lim_{x \to 1^+} (2x-3) = 2(1)-3 = -1\)<br>
+        <span style="color:#c0392b; font-weight:700;">\(L^- \neq L^+\) → el límite NO existe ✗</span>
+      </div></div>
+      <div class="result-box discontinua">✗ NO ES CONTINUA en x₀ = 1 (esencial de salto finito)</div>
+
+      <div class="divider"></div>
+      <p style="font-weight:700; color:var(--azul-fuerte); margin-bottom:10px;">📍 En x₀ = 3:</p>
+      <div class="step"><div class="step-num">1</div><div class="step-content">\(f(3) = 2(3)-3 = 3\) ✅ (usa trozo con ≤3)</div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-content">
+        \(L^- = \lim_{x \to 3^-} (2x-3) = 3\) &nbsp;|&nbsp; \(L^+ = \lim_{x \to 3^+} 3 = 3\)<br>
+        \(L^- = L^+ = 3\) → \(\lim_{x\to 3} f(x) = 3\) ✅
+      </div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-content">\(\lim = 3 = f(3) = 3\) ✅</div></div>
+      <div class="result-box continua">✅ ES CONTINUA en x₀ = 3</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!--  SECCIÓN 4: ENCONTRAR k / a, b -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<div class="section-wrapper" id="encontrar-k">
+  <div class="sec-header"><div class="num">4</div><h2>Encontrar k, a y b para que f sea Continua <span class="esencial-badge">★ Esencial</span></h2></div>
+  <div class="card">
+
+    <div class="concepto-box">
+      <h4>📘 ¿Cuándo se usa esto?</h4>
+      <p>Cuando la función tiene una constante desconocida y se pide que la función <em>sea</em> continua. La continuidad obliga a que los límites laterales sean iguales → eso genera una ecuación para resolver k (o a y b).</p>
+    </div>
+
+    <div class="formula-block">
+      <div class="formula-label">Método — 1 constante (k)</div>
+      <p style="font-size:0.92rem;">
+        <strong>①</strong> Identifica el punto frontera xₒ donde la función podría fallar.<br><br>
+        <strong>②</strong> Calcula \(L^- = \lim_{x \to x_0^-}\) (trozo que contiene k).<br><br>
+        <strong>③</strong> Calcula \(L^+ = \lim_{x \to x_0^+}\) (trozo que contiene k, o el otro).<br><br>
+        <strong>④</strong> Para que exista el límite: \(L^- = L^+\) → ecuación en k → despejar.<br><br>
+        <strong>⑤</strong> Verifica que \(f(x_0)\) también iguale ese valor.
+      </p>
+    </div>
+
+    <!-- EJEMPLO k -->
+    <div class="example-block">
+      <h5>✏️ Ejemplo — Encontrar k (1 constante)</h5>
+      <p style="margin-bottom:12px; font-size:0.9rem;">
+        \(f(x) = \begin{cases} 3x - k & \text{si } x < 1 \\ 2kx - 3 & \text{si } x \geq 1 \end{cases}\) &nbsp; Determina k para que f sea continua.
+      </p>
+
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-content"><strong>Punto frontera:</strong> xₒ = 1 (donde cambia la definición).</div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-content"><strong>Límite izquierdo (trozo \(3x-k\)):</strong><br>
+          \(\displaystyle L^- = \lim_{x \to 1^-}(3x-k) = 3(1)-k = 3-k\)
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-content"><strong>Límite derecho (trozo \(2kx-3\)):</strong><br>
+          \(\displaystyle L^+ = \lim_{x \to 1^+}(2kx-3) = 2k(1)-3 = 2k-3\)
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-content"><strong>Igualar y resolver:</strong><br>
+          \(3 - k = 2k - 3\)<br>
+          \(3 + 3 = 2k + k\)<br>
+          \(6 = 3k\)<br>
+          \(\boxed{k = 2}\)
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">5</div>
+        <div class="step-content"><strong>Comprobación:</strong><br>
+          Con k=2: \(f(x) = \begin{cases}3x-2 & x<1 \\ 4x-3 & x\geq1\end{cases}\)<br>
+          \(f(1)=4(1)-3=1\) | \(L^-=3(1)-2=1\) | \(L^+=4(1)-3=1\) ✅ Continua.
+        </div>
+      </div>
+      <div class="result-box continua">k = 2 → f(x) es continua en x₀ = 1</div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="formula-block">
+      <div class="formula-label">Método — 2 constantes (a y b)</div>
+      <p style="font-size:0.92rem;">
+        Cuando hay 3 trozos y 2 constantes, hay <strong>2 puntos frontera</strong> → 2 ecuaciones → sistema 2×2.<br><br>
+        <strong>①</strong> En el punto frontera xₒ₁: \(L^- = L^+\) → ecuación 1 con a y/o b.<br>
+        <strong>②</strong> En el punto frontera xₒ₂: \(L^- = L^+\) → ecuación 2 con a y/o b.<br>
+        <strong>③</strong> Resolver el sistema de 2 ecuaciones.
+      </p>
+    </div>
+
+    <!-- EJEMPLO a y b -->
+    <div class="example-block">
+      <h5>✏️ Ejemplo — Encontrar a y b (sistema 2×2)</h5>
+      <p style="margin-bottom:12px; font-size:0.9rem;">
+        \(f(x) = \begin{cases} ax-3 & \text{si } x \leq -2 \\ x^2-1 & \text{si } -2 < x < 3 \\ bx+1 & \text{si } x \geq 3 \end{cases}\)
+      </p>
+
+      <p style="font-weight:700; color:var(--azul-fuerte); margin-bottom:8px;">📍 En x₀ = −2 (frontera izquierda):</p>
+      <div class="step"><div class="step-num">1</div><div class="step-content">
+        \(L^- = \lim_{x \to -2^-}(ax-3) = a(-2)-3 = -2a-3\)<br>
+        \(L^+ = \lim_{x \to -2^+}(x^2-1) = (-2)^2-1 = 3\)<br>
+        Igualar: \(-2a-3 = 3 \Rightarrow -2a = 6 \Rightarrow \boxed{a = -3}\)
+      </div></div>
+
+      <p style="font-weight:700; color:var(--azul-fuerte); margin:12px 0 8px;">📍 En x₀ = 3 (frontera derecha):</p>
+      <div class="step"><div class="step-num">2</div><div class="step-content">
+        \(L^- = \lim_{x \to 3^-}(x^2-1) = (3)^2-1 = 8\)<br>
+        \(L^+ = \lim_{x \to 3^+}(bx+1) = b(3)+1 = 3b+1\)<br>
+        Igualar: \(3b+1 = 8 \Rightarrow 3b = 7 \Rightarrow \boxed{b = \dfrac{7}{3}}\)
+      </div></div>
+      <div class="result-box continua">a = −3 y b = 7/3 → f(x) es continua en todos sus puntos frontera</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!--  SECCIÓN 5: FUNCIÓN RACIONAL — DISCONTINUIDAD EVITABLE -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<div class="section-wrapper" id="racional">
+  <div class="sec-header"><div class="num">5</div><h2>Funciones Racionales — Discontinuidad Evitable <span class="adicional-badge">+ Adicional</span></h2></div>
+  <div class="card">
+
+    <div class="concepto-box">
+      <h4>📘 Concepto</h4>
+      <p>Si \(f(x) = \dfrac{p(x)}{q(x)}\) y tanto \(p(x_0)=0\) como \(q(x_0)=0\), se tiene una forma \(\frac{0}{0}\). Hay que <strong>factorizar</strong> y ver si el factor problemático cancela. Si cancela → discontinuidad evitable; si no → esencial.</p>
+    </div>
+
+    <div class="formula-block">
+      <div class="formula-label">Procedimiento para función racional</div>
+      <p style="font-size:0.92rem;">
+        <strong>①</strong> Evalúa \(f(x_0)\): si obtienes \(\frac{0}{0}\), hay discontinuidad.<br><br>
+        <strong>②</strong> Factoriza numerador y denominador.<br><br>
+        <strong>③</strong> Cancela factores comunes.<br><br>
+        <strong>④</strong> Evalúa el límite con la expresión simplificada.<br><br>
+        <strong>⑤</strong> Si el límite es finito → <strong>evitable</strong>. Redefine \(f(x_0)\) = valor del límite.<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;Si el límite → ±∞ → <strong>esencial infinita</strong>.
+      </p>
+    </div>
+
+    <div class="example-block">
+      <h5>✏️ Ejemplo — \(g(x) = \dfrac{x^2-5x+6}{x^2-9}\) en x = 3</h5>
+      <div class="step"><div class="step-num">1</div><div class="step-content">
+        \(g(3) = \dfrac{9-15+6}{9-9} = \dfrac{0}{0}\) → indeterminado. No definida en x=3.
+      </div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-content">
+        Factorizar: \(\dfrac{(x-2)(x-3)}{(x-3)(x+3)}\)
+      </div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-content">
+        Cancelar \((x-3)\): \(= \dfrac{x-2}{x+3}\) si \(x \neq 3\)
+      </div></div>
+      <div class="step"><div class="step-num">4</div><div class="step-content">
+        \(\displaystyle\lim_{x \to 3} \frac{x-2}{x+3} = \frac{3-2}{3+3} = \frac{1}{6}\)
+      </div></div>
+      <div class="result-box" style="background:#BA7517;">🟡 Discontinuidad EVITABLE en x=3. Redefine: g(3) = 1/6</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!--  SECCIÓN EXTRA -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<div class="section-wrapper" id="extra">
+  <div class="extra-header">
+    <span style="font-size:1.2rem;">★</span>
+    <h2 style="font-size:1rem; font-weight:700;">Ejercicios de Nivel Avanzado — Práctica Intensiva</h2>
+  </div>
+  <div class="extra-card">
+
+    <!-- EXTRA 1 -->
+    <div class="example-block" style="margin-bottom:20px;">
+      <h5>★ Extra 1 — Función de 4 trozos, múltiples puntos</h5>
+      <p style="margin-bottom:12px; font-size:0.9rem;">
+        \(f(x) = \begin{cases} x+5 & \text{si } x \leq -2 \\ x^2-1 & \text{si } -2 < x \leq 1 \\ x+2 & \text{si } x > 1 \end{cases}\) &nbsp; Estudia en x = −2 y x = 1.
+      </p>
+      <p style="font-weight:700; color:var(--azul-fuerte); margin-bottom:8px;">📍 En x = −2:</p>
+      <div class="step"><div class="step-num">1</div><div class="step-content">\(f(-2) = -2+5 = 3\) ✅</div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-content">
+        \(L^- = -2+5 = 3\) | \(L^+ = (-2)^2-1 = 3\) → límite = 3 ✅
+      </div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-content">\(\lim = 3 = f(-2) = 3\) ✅ → <strong>Continua en x = −2</strong></div></div>
+      <div class="divider"></div>
+      <p style="font-weight:700; color:var(--azul-fuerte); margin-bottom:8px;">📍 En x = 1:</p>
+      <div class="step"><div class="step-num">1</div><div class="step-content">\(f(1) = (1)^2-1 = 0\) ✅</div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-content">
+        \(L^- = (1)^2-1 = 0\) | \(L^+ = 1+2 = 3\) <br>
+        <span style="color:#c0392b; font-weight:700;">\(0 \neq 3\) → límite no existe ✗</span>
+      </div></div>
+      <div class="result-box discontinua">✗ Discontinuidad esencial de salto finito en x = 1 (lim izq. ≠ lim der.)</div>
+    </div>
+
+    <!-- EXTRA 2 -->
+    <div class="example-block" style="margin-bottom:20px;">
+      <h5>★ Extra 2 — 2 constantes (a y b), sistema 2×2</h5>
+      <p style="margin-bottom:12px; font-size:0.9rem;">
+        \(f(x) = \begin{cases} ax+b & \text{si } x < 0 \\ 3xb-2 & \text{si } 0 \leq x < 3 \\ 2a-x & \text{si } x \geq 3 \end{cases}\)
+      </p>
+      <div class="step"><div class="step-num">1</div><div class="step-content">
+        <strong>En x₀ = 0:</strong><br>
+        \(L^- = a(0)+b = b\) | \(L^+ = 3(0)b-2 = -2\)<br>
+        Ecuación 1: \(b = -2\)
+      </div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-content">
+        <strong>En x₀ = 3:</strong><br>
+        \(L^- = 3(3)b-2 = 9b-2\) | \(L^+ = 2a-3\)<br>
+        Con b = −2: \(9(-2)-2 = -20\)<br>
+        Ecuación 2: \(2a-3 = -20 \Rightarrow 2a = -17 \Rightarrow a = -\dfrac{17}{2}\)
+      </div></div>
+      <div class="result-box continua">\(a = -\dfrac{17}{2}\), \(b = -2\)</div>
+    </div>
+
+    <!-- EXTRA 3 -->
+    <div class="example-block">
+      <h5>★ Extra 3 — Racional con factorización avanzada</h5>
+      <p style="margin-bottom:12px; font-size:0.9rem;">
+        \(h(x) = \dfrac{x^2-1}{x^3-1}\) en x = 1. ¿Tipo de discontinuidad? ¿Redefine?
+      </p>
+      <div class="step"><div class="step-num">1</div><div class="step-content">
+        \(h(1) = \dfrac{0}{0}\) → indeterminado.
+      </div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-content">
+        Factorizar:<br>
+        Numerador: \(x^2-1 = (x-1)(x+1)\)<br>
+        Denominador: \(x^3-1 = (x-1)(x^2+x+1)\)<br>
+        Cancelar \((x-1)\): \(\dfrac{x+1}{x^2+x+1}\)
+      </div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-content">
+        \(\displaystyle\lim_{x \to 1} \frac{x+1}{x^2+x+1} = \frac{2}{3}\)
+      </div></div>
+      <div class="result-box" style="background:#BA7517;">🟡 Discontinuidad EVITABLE en x = 1. Redefine: h(1) = 2/3</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!--  ERRORES COMUNES -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<div class="section-wrapper" id="errores">
+  <div class="sec-header" style="background:#c0392b;"><div class="num" style="color:#c0392b;">🚨</div><h2>Errores Más Comunes — Evítalos</h2></div>
+  <div class="card">
+    <table class="error-table">
+      <thead><tr><th>❌ Error típico</th><th>✅ Cómo evitarlo</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>Calcular f(xₒ) con el trozo equivocado en una función a trozos</td>
+          <td>Lee la condición cuidadosamente. El trozo con ≤ o ≥ en xₒ es el que se usa para f(xₒ).</td>
+        </tr>
+        <tr>
+          <td>Concluir que la función es continua solo porque f(xₒ) existe</td>
+          <td>Las 3 condiciones son necesarias. f(xₒ) existir es solo la primera. Siempre verifica el límite y la igualdad.</td>
+        </tr>
+        <tr>
+          <td>Olvidar calcular el límite desde AMBOS lados</td>
+          <td>Siempre calcula \(L^-\) y \(L^+\) por separado antes de afirmar que el límite existe.</td>
+        </tr>
+        <tr>
+          <td>Llamar "discontinuidad evitable" a un salto de ramas</td>
+          <td>Evitable = el límite sí existe (L⁻ = L⁺). Si los laterales son distintos → es esencial de salto finito.</td>
+        </tr>
+        <tr>
+          <td>Para encontrar k: igualar f(xₒ) con el límite en lugar de igualar los dos límites laterales</td>
+          <td>El método correcto es \(L^- = L^+\), no \(L = f(x_0)\). Luego verificas la tercera condición aparte.</td>
+        </tr>
+        <tr>
+          <td>No factorizar en funciones racionales y decir directamente que es esencial</td>
+          <td>Siempre intenta factorizar y cancelar antes de concluir. Una forma 0/0 puede ser evitable.</td>
+        </tr>
+        <tr>
+          <td>En sistema con 2 constantes, resolver solo una ecuación</td>
+          <td>Cada punto frontera genera una ecuación. Con 2 fronteras necesitas un sistema 2×2.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!--  CHEATSHEET FINAL -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<div id="cheatsheet" style="margin-bottom:32px;">
+<div class="cheatsheet">
+  <h2>📋 Cheatsheet Final — Continuidad Puntual</h2>
+  <div class="cs-grid">
+
+    <div class="cs-card">
+      <h4>Las 3 Condiciones (siempre)</h4>
+      <p>① \(f(x_0)\) existe (número real, no ∞, no 0/0)</p>
+      <p>② \(\lim_{x \to x_0^-} f = \lim_{x \to x_0^+} f\) (límite existe)</p>
+      <p>③ \(\lim_{x \to x_0} f(x) = f(x_0)\)</p>
+      <div class="cs-formula">Si las 3 → CONTINUA ✅ | Si falla 1 → DISCONTINUA ✗</div>
+    </div>
+
+    <div class="cs-card">
+      <h4>Tipos de Discontinuidad</h4>
+      <p>🟡 <strong>Evitable:</strong> \(L^- = L^+\) (finito), pero ≠ f(xₒ) o f(xₒ) no existe → redefine.</p>
+      <p>🔴 <strong>Esencial salto finito:</strong> \(L^- \neq L^+\) (ambos finitos).</p>
+      <p>🟣 <strong>Esencial salto infinito:</strong> algún límite lateral → ±∞.</p>
+    </div>
+
+    <div class="cs-card">
+      <h4>Encontrar k (1 constante)</h4>
+      <div class="cs-formula">\(L^- = L^+\) en el punto frontera → resolver k</div>
+      <p style="margin-top:8px; font-size:0.83rem;">Luego verificar que \(f(x_0)\) también iguale ese valor.</p>
+    </div>
+
+    <div class="cs-card">
+      <h4>Encontrar a y b (2 constantes)</h4>
+      <div class="cs-formula">Sistema 2×2:<br>\(L^- = L^+\) en xₒ₁ → Ec. 1<br>\(L^- = L^+\) en xₒ₂ → Ec. 2</div>
+    </div>
+
+    <div class="cs-card">
+      <h4>Función Racional \(\frac{0}{0}\)</h4>
+      <div class="cs-formula">Factorizar → cancelar → evaluar límite</div>
+      <p style="margin-top:8px; font-size:0.83rem;">Si el límite existe y es finito: evitable → redefine f(xₒ) = límite.</p>
+    </div>
+
+    <div class="cs-card">
+      <h4>Función a Trozos — Regla de Oro</h4>
+      <p>En cada punto frontera xₒ:</p>
+      <p>• \(L^-\) usa la fórmula de la rama <strong>izquierda</strong></p>
+      <p>• \(L^+\) usa la fórmula de la rama <strong>derecha</strong></p>
+      <p>• \(f(x_0)\) usa el trozo que <strong>incluye xₒ</strong> (con ≤ o ≥)</p>
+    </div>
+
+  </div>
+
+  <div style="margin-top:18px; padding:14px; background:rgba(255,255,255,0.05); border-radius:8px; font-size:0.83rem; color:#7ecfff; text-align:center;">
+    Instituto Bern Bautista Bilingüe · Matemáticas 12° · Continuidad Puntual
+  </div>
+</div>
+</div>
+
+</div><!-- /container -->
+</body>
+</html>
